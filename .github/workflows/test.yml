@@ -1,0 +1,17 @@
+name: Python
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.13"
+      - run: python -m unittest -v
+      - run: python ed02codigo/maze.py
+      - run: python ed03codigo/ag_mochila.py --seed 42
+      - run: git diff --exit-code
